@@ -1,0 +1,35 @@
+Vexoo Labs AI Engineer Assignment – Summary
+
+1. Document Ingestion System
+A sliding window approach (2000 characters with overlap) is used to split large documents into manageable chunks. Each chunk is processed independently.
+
+A Knowledge Pyramid is constructed with four layers:
+- Raw Text
+- Chunk Summary (first 2 sentences)
+- Category/Theme (rule-based classification)
+- Distilled Knowledge (keywords)
+
+Query retrieval is performed using string similarity across all pyramid levels to return the most relevant information.
+
+2. GSM8K Model Training
+The GSM8K dataset is loaded from Hugging Face, using 3000 samples for training and 1000 for evaluation.
+
+A lightweight model (DistilGPT2) is used to simulate LLaMA. Tokenization combines question and answer pairs.
+
+LoRA (Low-Rank Adaptation) is applied for efficient fine-tuning, reducing memory usage.
+
+Model performance is evaluated using approximate accuracy based on answer matching.
+
+3. Design Decisions
+- Character-based windowing for simplicity
+- Placeholder summarization for modular design
+- Lightweight model for local execution
+- LoRA for efficient training
+
+4. Bonus: Reasoning Adapter
+A simple routing mechanism directs queries:
+- Math → reasoning module
+- Legal → retrieval module
+- General → semantic search
+
+This modular design allows easy extension and scalability.
